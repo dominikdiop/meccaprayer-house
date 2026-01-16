@@ -1,3 +1,7 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
@@ -5,9 +9,91 @@ body {
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  background: linear-gradient(to bottom, transparent, #ffffff) #fefce8;
+  min-height: 100vh;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+.gpt-image,.img-about {
+  width: 350px;
+  height: 250px;
+  display: block;
+  margin: 0 auto; /* This centers the image horizontally */
+  position: relative;
+  left: 0 !important; /* Remove the left positioning */
+}
+
+/* For better responsive design */
+@media (max-width: 768px) {
+  .gpt-image,.img-about {
+    width: 280px;
+    height: 200px;
+  }
+}
+
+@media (max-width: 480px) {
+  .gpt-image,.img-about {
+    width: 250px;
+    height: 180px;
+  }
+}
+
+/* .img-about {
+    width: 350px;
+  height: 250px;
+  position: relative;
+  left: 31%!important;
+} */
+
+/* Leaflet map styles */
+.leaflet-container {
+  width: 100%;
+  height: 500px;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+  z-index: 1;
+}
+
+/* Custom animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.5s ease-out;
+}
+
+/* Prayer card hover effect */
+.prayer-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.prayer-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #facc15;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #eab308;
 }
